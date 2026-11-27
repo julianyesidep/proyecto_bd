@@ -3,7 +3,11 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Mi Tienda — Gestión de Productos</title>
+        <meta
+            name="description"
+            content="Plataforma de administración y gestión de inventario para Mi Tienda conectada a MySQL y Express."
+        />
+        <title>Mi Tienda — Inicio</title>
 
         <!-- Fuente moderna -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,17 +17,23 @@
             rel="stylesheet"
         />
 
-        <link rel="stylesheet" href="styles.css" />
+        <link rel="stylesheet" href="styles_index.css" />
     </head>
 
     <body>
         <!-- ===== BARRA DE NAVEGACIÓN (NAVBAR) ===== -->
         <header class="navbar">
             <div class="contenedor nav-contenido">
-                <a href="index.html" class="logo"> Mi<strong>Tienda</strong></a>
-                <nav class="nav-links">
-                    <a href="index.html">Inicio</a>
+                <a href="index.html" class="logo" aria-label="Inicio Mi Tienda">
+                    Mi<strong>Tienda</strong>
+                </a>
+
+                <nav class="nav-links" aria-label="Navegación principal">
+                    <a href="index.html" class="activo" aria-current="page"
+                        >Inicio</a
+                    >
                     <a href="productos.html">Productos</a>
+                    <a href="resenas.html">Reseñas</a>
                     <a href="contacto.html">Contacto</a>
                 </nav>
             </div>
@@ -31,40 +41,70 @@
 
         <!-- ===== CONTENIDO PRINCIPAL ===== -->
         <main class="contenedor" id="inicio">
-            <div class="encabezado-principal">
-                <h1>Sistema de Gestión de Productos</h1>
-                <p>
-                    Servicio de administración, panel de control conectado a
-                    MySQL y Express.
-                </p>
-            </div>
+            <!-- Hero / Presentación principal -->
+            <section class="encabezado-principal">
+                <div class="encabezado-texto">
+                    <span class="badge-estado">● Plataforma Web</span>
+                    <h1>Sistema de Gestión de Productos</h1>
+                    <p>
+                        Panel centralizado para administrar el catálogo de la
+                        tienda, consultar reseñas de clientes y gestionar
+                        solicitudes de contacto mediante una arquitectura basada
+                        en Node.js, Express y MySQL.
+                    </p>
+                </div>
 
-            <!-- Sección de información complementaria -->
+                <div class="acciones-rapidas">
+                    <a href="productos.html" class="btn btn-primario">
+                        Ir a Productos
+                    </a>
+                    <a href="resenas.html" class="btn btn-secundario">
+                        Ver Reseñas
+                    </a>
+                </div>
+            </section>
+
+            <!-- Sección informativa de módulos -->
             <section class="info-sistema">
-                <h2>Bienvenido al panel de control</h2>
-                <p>
-                    Desde este pagina se puede supervisar un inventario en
-                    tiempo real, registrar nuevos productos, actualizar
-                    informacion y mantener una comunicación con una base de
-                    datos.
-                </p>
-                <br />
+                <div class="info-encabezado">
+                    <h2>Módulos del Sistema</h2>
+                    <p>
+                        Navega entre las distintas secciones de la aplicación
+                        para interactuar con cada área de gestión de la base de
+                        datos.
+                    </p>
+                </div>
+
                 <div class="caracteristicas-grid">
-                    <div class="tarjeta-caracteristica">
+                    <article class="tarjeta-caracteristica">
+                        <div class="icono-tarjeta" aria-hidden="true">📦</div>
                         <h3>Control de Inventario</h3>
                         <p>
-                            Agregar, editar o eliminar productos con
-                            validaciones al instante.
+                            Administra el catálogo completo de productos:
+                            registra nuevos artículos, actualiza precios o
+                            existencias y elimina registros obsoletos.
                         </p>
-                    </div>
-                    <br />
-                    <div class="tarjeta-caracteristica">
-                        <h3>Conexión Segura</h3>
+                    </article>
+
+                    <article class="tarjeta-caracteristica">
+                        <div class="icono-tarjeta" aria-hidden="true">⚡</div>
+                        <h3>Arquitectura API REST</h3>
                         <p>
-                            API hecha con Node.js y Express para consultas a
-                            MySQL.
+                            Backend desarrollado con Node.js y Express que
+                            procesa las peticiones HTTP y garantiza la
+                            integridad de los datos en MySQL.
                         </p>
-                    </div>
+                    </article>
+
+                    <article class="tarjeta-caracteristica">
+                        <div class="icono-tarjeta" aria-hidden="true">💬</div>
+                        <h3>Reseñas y Contacto</h3>
+                        <p>
+                            Espacio dedicado para visualizar las opiniones de
+                            los clientes y recibir mensajes o consultas a través
+                            del formulario web.
+                        </p>
+                    </article>
                 </div>
             </section>
         </main>
@@ -76,9 +116,12 @@
                     &copy; 2026 Mi Tienda — Proyecto Formativo con Node.js,
                     Express y MySQL.
                 </p>
+                <div class="footer-links">
+                    <a href="productos.html">Productos</a>
+                    <a href="resenas.html">Reseñas</a>
+                    <a href="contacto.html">Contacto</a>
+                </div>
             </div>
         </footer>
-
-        <script src="app.js"></script>
     </body>
 </html>

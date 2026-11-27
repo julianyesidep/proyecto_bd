@@ -14,6 +14,7 @@
         />
 
         <link rel="stylesheet" href="styles.css" />
+        <link rel="stylesheet" href="styles_productos.css" />
     </head>
 
     <body>
@@ -23,12 +24,12 @@
                 <a href="index.html" class="logo"> Mi<strong>Tienda</strong></a>
                 <nav class="nav-links">
                     <a href="index.html">Inicio</a>
-                    <a href="productos.html">Productos</a>
+                    <a href="productos.html" class="activo">Productos</a>
                     <a href="contacto.html">Contacto</a>
+                    <a href="resenas.html">Reseñas</a>
                 </nav>
             </div>
         </header>
-
         <!-- ===== CONTENIDO PRINCIPAL ===== -->
         <main class="contenedor" id="inicio">
             <div class="encabezado-principal">
@@ -44,6 +45,7 @@
                     <form id="formularioProducto">
                         <!-- Campo oculto para almacenar el ID en caso de edición -->
                         <input type="hidden" id="productoId" value="" />
+                        <input type="hidden" id="imagenUrlActual" value="" />
 
                         <div class="campo">
                             <label for="nombre">Nombre del producto:</label>
@@ -74,6 +76,37 @@
                                 placeholder="Ej: 10"
                                 required
                             />
+                        </div>
+
+                        <div class="campo">
+                            <label for="imagenArchivo"
+                                >Imagen del Producto</label
+                            >
+                            <input
+                                type="file"
+                                id="imagenArchivo"
+                                accept="image/*"
+                                class="input-archivo"
+                            />
+                            <small class="ayuda-campo"
+                                >Puedes elegir una imagen de la carperta</small
+                            >
+
+                            <!-- Contenedor de Vista Previa de la imagen sellecionada -->
+                            <div
+                                id="contenedorVistaPrevia"
+                                class="vista-previa-contenedor"
+                                style="display: none"
+                            >
+                                <img
+                                    id="vistaPreviaImagen"
+                                    src=""
+                                    alt="Vista previa del Producto"
+                                />
+                                <span id="textoVistaPrevia"
+                                    >Imagen Seleccionada</span
+                                >
+                            </div>
                         </div>
 
                         <div class="acciones-form">

@@ -1,0 +1,79 @@
+/* =========================================================
+   productos.css — Estilos exclusivos para productos.html
+   ========================================================= */
+
+/* Contenedor de imagen dentro de cada tarjeta de producto */
+.producto .producto-imagen-box {
+    width: 100%;
+    height: 185px;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #0f172a;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Imagen dentro de la tarjeta */
+.producto .producto-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Llena el marco sin deformar; cambia a 'contain' si no quieres recorte */
+    object-position: center; /* Centra el motivo principal de la imagen */
+    display: block;
+}
+
+/* Cuerpo de información y botones de la tarjeta */
+.producto .producto-cuerpo {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    gap: 12px;
+}
+
+/* Vista previa de imagen en el formulario de registro/edición */
+.vista-previa-contenedor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.vista-previa-contenedor img,
+#vistaPreviaImagen {
+    width: 68px;
+    height: 68px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background-color: #0f172a;
+    flex-shrink: 0;
+    display: block;
+}
+
+#textoVistaPrevia {
+    font-size: 0.82rem;
+    color: #475569;
+    line-height: 1.35;
+    word-break: break-word;
+}
+
+.ayuda-campo {
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+/* Ajuste de altura de imagen en pantallas pequeñas */
+@media (max-width: 768px) {
+    .producto .producto-imagen-box {
+        height: 210px;
+    }
+}
