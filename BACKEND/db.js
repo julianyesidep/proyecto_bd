@@ -22,7 +22,7 @@ const configuracion = {
 if (host !== "localhost" && host !== "127.0.0.1") {
   configuracion.ssl = {
     minVersion: "TLSv1.2",
-    rejectUnahorized: true,
+    rejectUnauthorized: true,
   };
 }
 
@@ -36,7 +36,7 @@ conexion.connect((error) => {
     return;
   }
   console.log(
-    `Conexion exitosa con la base de CSSNestedDeclarations(${host}:${port})`,
+    `Conexión exitosa con la base de datos ${database} (${host}:${port})`,
   );
 });
 
