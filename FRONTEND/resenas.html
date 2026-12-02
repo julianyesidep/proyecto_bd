@@ -27,5 +27,138 @@
                 </nav>
             </div>
         </header>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="contenedor">
+            <div class="encabezado-principal">
+                <h1>Reseñas y Opiniones del Cliente</h1>
+                <p>
+                    Conoce la experencia de nuestros compradores y comparte tu
+                    calificacion
+                </p>
+            </div>
+            <div class="panel-tienda">
+                <!--SECCION 1: Formulario CRUD de Reseñas-->
+                <section class="tarjeta" id="registroResena">
+                    <h2 id="tituloFormularioResena">Registrar Reseña</h2>
+                    <form id="formularioResena">
+                        <!--Campo Oculto para alamacenar el identificador en caso de edicion -->
+                        <input type="hidden" id="resenaId" value="" />
+                        <div class="campo">
+                            <label for="resenaProducto">
+                                Nombre del Producto:
+                            </label>
+                            <input
+                                type="text"
+                                id="resenaProducto"
+                                placeholder="Ej: Teclado USB Ergonomico"
+                                required
+                            />
+                        </div>
+
+                        <div class="campo">
+                            <label for="resenaCliente">
+                                Nombre del CLiente
+                            </label>
+                            <input
+                                type="text"
+                                id="resenaCliente"
+                                placeholder="Ej: Laura Martinez"
+                                required
+                            />
+                        </div>
+
+                        <div class="campo">
+                            <label for="resenaCalificacion">
+                                Calificación (Estrellas):
+                            </label>
+                            <select id="resenaCalificacion" required>
+                                <option value="5">★★★★★ (5 - Excelente)</option>
+                                <option value="4">★★★★☆ (4 - Muy Bueno)</option>
+                                <option value="3">★★★☆☆ (3 - Regular)</option>
+                                <option value="2">★★☆☆☆ (2 - Malo)</option>
+                                <option value="1">★☆☆☆☆ (1 - Muy Malo)</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="resenaEtiquetas" placeholder=""
+                                >Etiquetas destacadas (separadas por
+                                coma):</label
+                            >
+                            <input
+                                type="text"
+                                id="resenaEtiquetas"
+                                placeholder="Ej: Envio rapido, Buena calidad, Recomendado"
+                            />
+                        </div>
+                        <div class="campo">
+                            <label for="resenasPros"
+                                >Aspectos Positivos (Pros):</label
+                            >
+                            <input
+                                type="text"
+                                id="resenasPros"
+                                placeholder="Ej: Excelente Material y muy comodo."
+                            />
+                        </div>
+                        <div class="campo">
+                            <label for="resenasContras"
+                                >Aspectos a Mejorar (Contras):</label
+                            >
+                            <input
+                                type="text"
+                                id="resenasContras"
+                                placeholder="Ej: El cable podria ser más largo."
+                            />
+                        </div>
+                        <div class="campo">
+                            <label for="resenaComentario">
+                                Opinion del Cliente:
+                            </label>
+                            <textarea
+                                id="resenaComentario"
+                                rows="3"
+                                placeholder="Escribe tu experiencia con el producto..."
+                                required
+                            ></textarea>
+                        </div>
+                        <div class="acciones-form">
+                            <button
+                                type="submit"
+                                id="btnGuardarResena"
+                                class="btn btn-guardar"
+                            >
+                                Guardar Reseña
+                            </button>
+                            <button
+                                type="button"
+                                id="btnCancelarResena"
+                                class="btn btn-cancelar"
+                                style="display: none"
+                            >
+                                Cancelar
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- SECCION 2: Lista de Reseñas-->
+                <section class="tarjeta" id = "seccionLitaResena">
+                    <h2>Opiniones publicada</h2>
+                    <div id="listaResenas" class"lista_resenas">
+                        <!-- Las Reseñas se cargan dinamicante donde app.js-->
+
+                    </div>
+
+                </section>
+            </div>
+        </main>
+       <!-- PIE DE PAGINA -->
+      <FOOTER class="footer">
+          <IDV class="contenedor footer-contenido"></IDV>
+          <p>&copy; 2026 MiTienda Tech - Opiniones y Calificaciones de Clientes</p>
+      </FOOTER>
+
+      <script src="app.js"></script>
     </body>
 </html>
