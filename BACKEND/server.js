@@ -15,7 +15,7 @@ app.use(express.json({ limit: "10mb" })); // Habilitar la lectura de datos en fo
 
 // Verificar al iniciar que la tabla productos en Mysql tenga la columna imagen_url
 conexion.query(
-  "SHOW COLUMS FROM  productos 'imagen_url'",
+  "SHOW COLUMNS FROM productos LIKE 'imagen_url'",
   (err, resultados) => {
     if (!err && Array.isArray(resultados) && resultados.length === 0) {
       conexion.query(
@@ -194,7 +194,7 @@ app.delete("/contactos/:id", (req, res) => {
 app.get("/resenas", async (req, res) => {
   try {
     const resenas = await Resena.find().sort({ fecha: -1 });
-    res.json(resena);
+    res.json(resenas);
   } catch (error) {
     console.error("Error al consultar las reseñas", error);
     res.status(500).json({ mensaje: "Error al consultar las reseñas" });
@@ -220,7 +220,8 @@ app.post("/resenas", async (req, res) => {
       cliente,
       calificacion: Number(calificacion),
       comentario,
-      etiquetas: {
+      etiquetas: Array.isArray(etiquetas) ? etiquetas : [],
+      detalles: {
         pros: detalles?.pros || "",
         contras: detalles?.contras || "",
       },
@@ -281,10 +282,10 @@ app.put("/resenas/:id", async (req, res) => {
 app.delete("/resena/:id", async (req, res) => {
   try {
     const id = req.params.id;
-    const resenaEliminada = await Resena.FindByIdAndDelete(id);
+    const resenaEliminada = await Resena.findByIdAndDelete(id);
 
     if (!resenaEliminada) {
-      return res.status(400).json({
+      return res.status(404).json({
         mensaje: "Reseña no Encontrada",
       });
     }
