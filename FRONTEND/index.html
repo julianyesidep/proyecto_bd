@@ -5,29 +5,28 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta
             name="description"
-            content="Plataforma de administración y gestión de inventario para Mi Tienda conectada a MySQL y Express."
+            content="Plataforma de administración y gestión de inventario para MiTienda Tech conectada a MySQL, MongoDB y Express."
         />
-        <title>Mi Tienda — Inicio</title>
-
-        <!-- Fuente moderna -->
+        <title>MiTienda Tech — Inicio</title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
             href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
             rel="stylesheet"
         />
-
         <link rel="stylesheet" href="styles_index.css" />
     </head>
 
     <body>
-        <!-- ===== BARRA DE NAVEGACIÓN (NAVBAR) ===== -->
         <header class="navbar">
             <div class="contenedor nav-contenido">
-                <a href="index.html" class="logo" aria-label="Inicio Mi Tienda">
+                <a
+                    href="index.html"
+                    class="logo"
+                    aria-label="Inicio MiTienda Tech"
+                >
                     Mi<strong>Tienda</strong>
                 </a>
-
                 <nav class="nav-links" aria-label="Navegación principal">
                     <a href="index.html" class="activo" aria-current="page"
                         >Inicio</a
@@ -39,24 +38,25 @@
             </div>
         </header>
 
-        <!-- ===== CONTENIDO PRINCIPAL ===== -->
         <main class="contenedor" id="inicio">
-            <!-- Hero / Presentación principal -->
-            <section class="encabezado-principal">
-                <div class="encabezado-texto">
-                    <span class="badge-estado">● Plataforma Web</span>
-                    <h1>Sistema de Gestión de Productos</h1>
+            <section class="hero-principal">
+                <div class="hero-texto">
+                    <span class="badge-estado">
+                        <span class="punto-vivo"></span> Plataforma Full-Stack
+                        Activa
+                    </span>
+                    <h1>Gestión Inteligente de Catálogo y Clientes</h1>
                     <p>
-                        Panel centralizado para administrar el catálogo de la
-                        tienda, consultar reseñas de clientes y gestionar
-                        solicitudes de contacto mediante una arquitectura basada
-                        en Node.js, Express y MySQL.
+                        Administra el inventario con almacenamiento en
+                        Cloudinary y MySQL, gestiona opiniones reales en MongoDB
+                        y centraliza los mensajes de soporte desde una interfaz
+                        rápida y moderna.
                     </p>
                 </div>
 
                 <div class="acciones-rapidas">
                     <a href="productos.html" class="btn btn-primario">
-                        Ir a Productos
+                        Gestionar Productos
                     </a>
                     <a href="resenas.html" class="btn btn-secundario">
                         Ver Reseñas
@@ -64,57 +64,75 @@
                 </div>
             </section>
 
-            <!-- Sección informativa de módulos -->
             <section class="info-sistema">
                 <div class="info-encabezado">
                     <h2>Módulos del Sistema</h2>
                     <p>
-                        Navega entre las distintas secciones de la aplicación
-                        para interactuar con cada área de gestión de la base de
-                        datos.
+                        Accede directamente a cada área operativa conectada a la
+                        API REST en Node.js y Express.
                     </p>
                 </div>
 
                 <div class="caracteristicas-grid">
                     <article class="tarjeta-caracteristica">
-                        <div class="icono-tarjeta" aria-hidden="true">📦</div>
-                        <h3>Control de Inventario</h3>
-                        <p>
-                            Administra el catálogo completo de productos:
-                            registra nuevos artículos, actualiza precios o
-                            existencias y elimina registros obsoletos.
-                        </p>
+                        <div>
+                            <div class="icono-tarjeta" aria-hidden="true">
+                                📦
+                            </div>
+                            <h3>Control de Inventario</h3>
+                            <p>
+                                Registra artículos con carga de imágenes en la
+                                nube (Cloudinary), actualiza precios o
+                                existencias y administra tu stock en MySQL.
+                            </p>
+                        </div>
+                        <a href="productos.html" class="enlace-modulo">
+                            Ir a Productos &rarr;
+                        </a>
                     </article>
 
                     <article class="tarjeta-caracteristica">
-                        <div class="icono-tarjeta" aria-hidden="true">⚡</div>
-                        <h3>Arquitectura API REST</h3>
-                        <p>
-                            Backend desarrollado con Node.js y Express que
-                            procesa las peticiones HTTP y garantiza la
-                            integridad de los datos en MySQL.
-                        </p>
+                        <div>
+                            <div class="icono-tarjeta" aria-hidden="true">
+                                ⭐
+                            </div>
+                            <h3>Reseñas de Clientes</h3>
+                            <p>
+                                Consulta y publica calificaciones con estrellas,
+                                pros, contras y etiquetas almacenadas de forma
+                                flexible en MongoDB.
+                            </p>
+                        </div>
+                        <a href="resenas.html" class="enlace-modulo">
+                            Explorar Reseñas &rarr;
+                        </a>
                     </article>
 
                     <article class="tarjeta-caracteristica">
-                        <div class="icono-tarjeta" aria-hidden="true">💬</div>
-                        <h3>Reseñas y Contacto</h3>
-                        <p>
-                            Espacio dedicado para visualizar las opiniones de
-                            los clientes y recibir mensajes o consultas a través
-                            del formulario web.
-                        </p>
+                        <div>
+                            <div class="icono-tarjeta" aria-hidden="true">
+                                💬
+                            </div>
+                            <h3>Bandeja de Contacto</h3>
+                            <p>
+                                Recibe consultas de los usuarios a través del
+                                formulario web y administra todos los mensajes
+                                registrados en tiempo real.
+                            </p>
+                        </div>
+                        <a href="contacto.html" class="enlace-modulo">
+                            Abrir Contacto &rarr;
+                        </a>
                     </article>
                 </div>
             </section>
         </main>
 
-        <!-- ===== PIE DE PÁGINA (FOOTER) ===== -->
         <footer class="footer">
             <div class="contenedor footer-contenido">
                 <p>
-                    &copy; 2026 Mi Tienda — Proyecto Formativo con Node.js,
-                    Express y MySQL.
+                    &copy; 2026 MiTienda Tech — Proyecto Formativo con Node.js,
+                    Express, MySQL y MongoDB.
                 </p>
                 <div class="footer-links">
                     <a href="productos.html">Productos</a>

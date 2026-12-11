@@ -1,0 +1,517 @@
+/* =========================================================
+   Sistema de Diseño Moderno — MiTienda Tech
+   ========================================================= */
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-light: #eff6ff;
+    --primary-ring: rgba(37, 99, 235, 0.16);
+    --bg-body: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f1f5f9;
+    --text-main: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --border-focus: #2563eb;
+    --danger-bg: #fef2f2;
+    --danger-text: #dc2626;
+    --danger-hover: #fee2e2;
+    --success-bg: #ecfdf5;
+    --success-text: #059669;
+    --warning-star: #f59e0b;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+    --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-sm:
+        0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md:
+        0 10px 15px -3px rgba(15, 23, 42, 0.07),
+        0 4px 6px -4px rgba(15, 23, 42, 0.05);
+    --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family:
+        "Poppins",
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+    background-color: var(--bg-body);
+    background-image:
+        radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.04) 0px, transparent 50%),
+        radial-gradient(
+            at 100% 0%,
+            rgba(14, 165, 233, 0.04) 0px,
+            transparent 50%
+        );
+    color: var(--text-main);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* Navbar */
+.navbar {
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 72px;
+}
+
+.logo {
+    font-size: 1.45rem;
+    font-weight: 400;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.logo strong {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-links a {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+    background-color: var(--bg-subtle);
+}
+
+.nav-links a.activo {
+    color: var(--primary);
+    background-color: var(--primary-light);
+    font-weight: 600;
+}
+
+main.contenedor {
+    flex: 1;
+    padding-top: 2.5rem;
+    padding-bottom: 4rem;
+}
+
+/* Botones base */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.btn-primario,
+.btn-guardar {
+    flex: 1;
+    background-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
+}
+
+.btn-primario:hover:not(:disabled),
+.btn-guardar:hover:not(:disabled) {
+    background-color: var(--primary-hover);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
+}
+
+.btn-secundario,
+.btn-cancelar {
+    background-color: var(--bg-subtle);
+    color: var(--text-secondary);
+    border-color: var(--border-color);
+}
+
+.btn-secundario:hover,
+.btn-cancelar:hover {
+    background-color: #e2e8f0;
+    color: var(--text-main);
+}
+
+/* Footer */
+.footer {
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-color);
+    padding: 1.5rem 0;
+    margin-top: auto;
+}
+
+.footer-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+/* Encabezado y Panel CRUD */
+.encabezado-principal {
+    margin-bottom: 2.25rem;
+    padding: 2rem 2.25rem;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.badge-modulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: fit-content;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+    background-color: var(--primary-light);
+    padding: 0.28rem 0.8rem;
+    border-radius: var(--radius-full);
+    margin-bottom: 0.35rem;
+}
+
+.encabezado-principal h1 {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+.encabezado-principal p {
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+    max-width: 680px;
+}
+
+.panel-tienda {
+    display: grid;
+    grid-template-columns: 390px 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.tarjeta {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.tarjeta-sticky {
+    position: sticky;
+    top: 94px;
+}
+
+.tarjeta h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 1.35rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+}
+
+.campo-doble {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+}
+
+label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+select,
+textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.93rem;
+    color: var(--text-main);
+    background-color: var(--bg-body);
+    padding: 0.7rem 0.95rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: var(--transition);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: #cbd5e1;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    background-color: var(--bg-surface);
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 4px var(--primary-ring);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 95px;
+}
+
+.acciones-form {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.35rem;
+}
+
+.acciones {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.acciones button {
+    flex: 1;
+    padding: 0.55rem 0.75rem;
+    font-family: inherit;
+    font-size: 0.83rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-editar {
+    background-color: var(--bg-subtle);
+    color: var(--text-secondary);
+}
+
+.btn-editar:hover {
+    background-color: #e2e8f0;
+    color: var(--text-main);
+}
+
+.btn-eliminar {
+    background-color: var(--danger-bg);
+    color: var(--danger-text);
+}
+
+.btn-eliminar:hover {
+    background-color: var(--danger-hover);
+}
+
+/* =========================================================
+   Estilos exclusivos — Contacto y Mensajes (contacto.html)
+   ========================================================= */
+.tarjeta-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tarjeta-header h2 {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.btn-refrescar {
+    background-color: var(--primary-light);
+    color: var(--primary);
+    padding: 0.55rem 1rem;
+    font-size: 0.85rem;
+}
+
+.btn-refrescar:hover {
+    background-color: #dbeafe;
+}
+
+.lista-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 1.2rem;
+}
+
+.producto {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    transition: var(--transition);
+    box-shadow: var(--shadow-xs);
+}
+
+.producto:hover {
+    border-color: #cbd5e1;
+    border-left-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.producto h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 0.35rem;
+}
+
+.producto p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    word-break: break-word;
+}
+
+.producto-precio {
+    font-weight: 500 !important;
+    color: var(--primary) !important;
+    font-size: 0.85rem !important;
+    margin-bottom: 0.5rem;
+}
+/* Responsive */
+@media (max-width: 900px) {
+    .panel-tienda {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta-sticky {
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    .nav-contenido {
+        flex-direction: column;
+        height: auto;
+        padding: 0.9rem 0;
+        gap: 0.65rem;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .encabezado-principal {
+        padding: 1.5rem;
+    }
+
+    .encabezado-principal h1 {
+        font-size: 1.5rem;
+    }
+
+    .campo-doble {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-contenido {
+        flex-direction: column;
+        text-align: center;
+    }
+}
