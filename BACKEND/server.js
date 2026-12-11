@@ -279,7 +279,7 @@ app.put("/resenas/:id", async (req, res) => {
 });
 
 // 11. Eliminar una reseña por su _id (DELETE)
-app.delete("/resena/:id", async (req, res) => {
+app.delete("/resenas/:id", async (req, res) => {
   try {
     const id = req.params.id;
     const resenaEliminada = await Resena.findByIdAndDelete(id);
